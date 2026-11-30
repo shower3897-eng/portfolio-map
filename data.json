@@ -1,57 +1,57 @@
 {
-  "asOfDate": "2026-11-26",
-  "updatedAt": "2026-11-28T02:39:22+09:00",
+  "asOfDate": "2026-11-27",
+  "updatedAt": "2026-12-01T05:30:22+09:00",
   "items": [
     {
       "code": "329180",
       "name": "HD현대중공업",
       "sector": "조선",
-      "weight": 62.2172115210064,
-      "holdingReturn": -49.7199284062377,
-      "dailyChange": -2.053388090349073,
-      "lastClose": 238500
+      "weight": 62.96975933713526,
+      "holdingReturn": -47.1901134832811,
+      "dailyChange": 5.031446540880502,
+      "lastClose": 250500
     },
     {
       "code": "009540",
       "name": "HD한국조선해양",
       "sector": "조선",
-      "weight": 3.5192828157392295,
-      "holdingReturn": -40.01974238075896,
-      "dailyChange": 0.9049773755656076,
-      "lastClose": 223000
+      "weight": 3.505277292290112,
+      "holdingReturn": -38.00246914244369,
+      "dailyChange": 3.363228699551568,
+      "lastClose": 230500
     },
     {
       "code": "082740",
       "name": "한화엔진",
       "sector": "엔진",
-      "weight": 0.35035012784489233,
-      "holdingReturn": -61.88579473268546,
-      "dailyChange": 0.9090909090909038,
-      "lastClose": 22200
+      "weight": 0.3657350059851509,
+      "holdingReturn": -58.70961096040925,
+      "dailyChange": 8.333333333333325,
+      "lastClose": 24050
     },
     {
       "code": "032500",
       "name": "케이엠더블유",
       "sector": "5G",
-      "weight": 1.6183335229721767,
-      "holdingReturn": 29.11516338269482,
-      "dailyChange": 11.581173982020099,
-      "lastClose": 21100
+      "weight": 1.9178961226540239,
+      "holdingReturn": 58.79329335454646,
+      "dailyChange": 22.985781990521325,
+      "lastClose": 25950
     },
     {
       "code": "005935",
       "name": "삼성전자우",
       "sector": "반도체",
-      "weight": 2.162070608772532,
-      "holdingReturn": -41.943986541175285,
-      "dailyChange": 1.6320474777448135,
-      "lastClose": 137000
+      "weight": 2.205055129640201,
+      "holdingReturn": -38.5538543683972,
+      "dailyChange": 5.8394160583941535,
+      "lastClose": 145000
     },
     {
       "code": null,
       "name": "현금",
       "sector": "현금",
-      "weight": 28.55459767463372,
+      "weight": 27.515549436681336,
       "holdingReturn": null,
       "dailyChange": null,
       "lastClose": null
@@ -60,13 +60,13 @@
       "code": null,
       "name": "카뱅",
       "sector": "현금성",
-      "weight": 1.5781537290310468,
+      "weight": 1.5207276756139334,
       "holdingReturn": null,
       "dailyChange": null,
       "lastClose": null
     }
   ],
-  "previousTradingDate": "2026-11-25",
+  "previousTradingDate": "2026-11-26",
   "holdingsUpdatedAt": "2026-10-26T12:20:56.224Z",
   "holdingsSyncMode": "manual",
   "holdingsSourceModifiedAt": "2026-10-26T07:16:35.642Z",
