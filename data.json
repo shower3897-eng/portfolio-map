@@ -1,39 +1,39 @@
 {
-  "asOfDate": "2026-12-02",
-  "updatedAt": "2026-12-02T13:59:18+09:00",
+  "asOfDate": "2026-12-03",
+  "updatedAt": "2026-12-03T18:26:10+09:00",
   "items": [
     {
       "code": "329180",
       "name": "HD현대중공업",
       "sector": "조선",
-      "weight": 68.67960288921616,
-      "holdingReturn": -36.9035886835084,
-      "dailyChange": 1.1560693641618602,
-      "lastClose": 262500
+      "weight": 69.39207156635082,
+      "holdingReturn": -34.49991587145158,
+      "dailyChange": 4.206500956022952,
+      "lastClose": 272500
     },
     {
       "code": "032500",
       "name": "케이엠더블유",
       "sector": "5G",
-      "weight": 1.6918729603166334,
-      "holdingReturn": 46.554889242442776,
-      "dailyChange": -2.244897959183678,
-      "lastClose": 23950
+      "weight": 1.6913839975915674,
+      "holdingReturn": 50.532370578876495,
+      "dailyChange": 3.5789473684210593,
+      "lastClose": 24600
     },
     {
       "code": "005935",
       "name": "삼성전자우",
       "sector": "반도체",
-      "weight": 2.3154837545507156,
-      "holdingReturn": -32.493993109556364,
-      "dailyChange": 0.8866371120962668,
-      "lastClose": 159300
+      "weight": 2.33287514807161,
+      "holdingReturn": -30.12090058861171,
+      "dailyChange": 3.8413098236775856,
+      "lastClose": 164900
     },
     {
       "code": null,
       "name": "현금",
       "sector": "현금",
-      "weight": 25.859503826832558,
+      "weight": 25.168948155134814,
       "holdingReturn": null,
       "dailyChange": null,
       "lastClose": null
@@ -42,13 +42,13 @@
       "code": null,
       "name": "카뱅",
       "sector": "현금성",
-      "weight": 1.4535365690839397,
+      "weight": 1.4147211328511888,
       "holdingReturn": null,
       "dailyChange": null,
       "lastClose": null
     }
   ],
-  "previousTradingDate": "2026-12-01",
+  "previousTradingDate": "2026-12-02",
   "holdingsUpdatedAt": "2026-12-02T11:30:29.271Z",
   "holdingsSyncMode": "manual",
   "holdingsSourceModifiedAt": "2026-12-02T11:09:47.279Z",
