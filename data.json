@@ -1,39 +1,39 @@
 {
-  "asOfDate": "2026-12-03",
-  "updatedAt": "2026-12-03T18:26:10+09:00",
+  "asOfDate": "2026-12-04",
+  "updatedAt": "2026-12-08T06:00:08+09:00",
   "items": [
     {
       "code": "329180",
       "name": "HD현대중공업",
       "sector": "조선",
-      "weight": 69.39207156635082,
-      "holdingReturn": -34.49991587145158,
-      "dailyChange": 4.206500956022952,
-      "lastClose": 272500
+      "weight": 68.06361029016,
+      "holdingReturn": -39.06689421435955,
+      "dailyChange": -6.972477064220184,
+      "lastClose": 253500
     },
     {
       "code": "032500",
       "name": "케이엠더블유",
       "sector": "5G",
-      "weight": 1.6913839975915674,
-      "holdingReturn": 50.532370578876495,
-      "dailyChange": 3.5789473684210593,
-      "lastClose": 24600
+      "weight": 1.5803645371514075,
+      "holdingReturn": 33.3986048219312,
+      "dailyChange": -11.382113821138207,
+      "lastClose": 21800
     },
     {
       "code": "005935",
       "name": "삼성전자우",
       "sector": "반도체",
-      "weight": 2.33287514807161,
-      "holdingReturn": -30.12090058861171,
-      "dailyChange": 3.8413098236775856,
-      "lastClose": 164900
+      "weight": 2.3269610355610255,
+      "holdingReturn": -33.89242263082733,
+      "dailyChange": -5.397210430563981,
+      "lastClose": 156000
     },
     {
       "code": null,
       "name": "현금",
       "sector": "현금",
-      "weight": 25.168948155134814,
+      "weight": 26.537422447665364,
       "holdingReturn": null,
       "dailyChange": null,
       "lastClose": null
@@ -42,13 +42,13 @@
       "code": null,
       "name": "카뱅",
       "sector": "현금성",
-      "weight": 1.4147211328511888,
+      "weight": 1.491641689462196,
       "holdingReturn": null,
       "dailyChange": null,
       "lastClose": null
     }
   ],
-  "previousTradingDate": "2026-12-02",
+  "previousTradingDate": "2026-12-03",
   "holdingsUpdatedAt": "2026-12-02T11:30:29.271Z",
   "holdingsSyncMode": "manual",
   "holdingsSourceModifiedAt": "2026-12-02T11:09:47.279Z",
