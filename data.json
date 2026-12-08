@@ -1,56 +1,39 @@
 {
-  "asOfDate": "2026-12-04",
-  "updatedAt": "2026-12-08T06:00:08+09:00",
+  "asOfDate": "2026-12-08",
+  "previousTradingDate": "2026-12-07",
+  "updatedAt": "2026-12-08T23:14:13+09:00",
+  "holdingsUpdatedAt": "2026-12-08T23:14:13+09:00",
   "items": [
     {
-      "code": "329180",
       "name": "HD현대중공업",
-      "sector": "조선",
-      "weight": 68.06361029016,
-      "holdingReturn": -39.06689421435955,
-      "dailyChange": -6.972477064220184,
-      "lastClose": 253500
+      "weight": 68.50155795902575,
+      "dailyChange": 3.3730158730158832,
+      "holdingReturn": -37.384323245919774
     },
     {
-      "code": "032500",
+      "name": "현금성",
+      "weight": 25.908779191077357,
+      "dailyChange": null,
+      "holdingReturn": null
+    },
+    {
       "name": "케이엠더블유",
-      "sector": "5G",
-      "weight": 1.5803645371514075,
-      "holdingReturn": 33.3986048219312,
-      "dailyChange": -11.382113821138207,
-      "lastClose": 21800
+      "weight": 2.6632044176524707,
+      "dailyChange": 8.333333333333325,
+      "holdingReturn": 25.182177805538196
     },
     {
-      "code": "005935",
       "name": "삼성전자우",
-      "sector": "반도체",
-      "weight": 2.3269610355610255,
-      "holdingReturn": -33.89242263082733,
-      "dailyChange": -5.397210430563981,
-      "lastClose": 156000
+      "weight": 2.2570890818233056,
+      "dailyChange": 0.32467532467532756,
+      "holdingReturn": -34.52807241322321
     },
     {
-      "code": null,
-      "name": "현금",
-      "sector": "현금",
-      "weight": 26.537422447665364,
-      "holdingReturn": null,
-      "dailyChange": null,
-      "lastClose": null
-    },
-    {
-      "code": null,
-      "name": "카뱅",
-      "sector": "현금성",
-      "weight": 1.491641689462196,
-      "holdingReturn": null,
-      "dailyChange": null,
-      "lastClose": null
+      "name": "하이브",
+      "weight": 0.6693693504211135,
+      "dailyChange": -2.359033371691599,
+      "holdingReturn": -7.165794123600233
     }
   ],
-  "previousTradingDate": "2026-12-03",
-  "holdingsUpdatedAt": "2026-12-02T11:30:29.271Z",
-  "holdingsSyncMode": "manual",
-  "holdingsSourceModifiedAt": "2026-12-02T11:09:47.279Z",
-  "holdingsSource": "TP(202609)_PC.xlsx · 포트 · 메인포트"
+  "holdingsSourceModifiedAt": "2026-12-08T14:05:58.469Z"
 }
