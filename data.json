@@ -1,38 +1,38 @@
 {
-  "asOfDate": "2026-12-08",
-  "previousTradingDate": "2026-12-07",
-  "updatedAt": "2026-12-08T23:14:13+09:00",
-  "holdingsUpdatedAt": "2026-12-08T23:14:13+09:00",
+  "asOfDate": "2026-12-09",
+  "previousTradingDate": "2026-12-08",
+  "updatedAt": "2026-12-09T20:08:56+09:00",
+  "holdingsUpdatedAt": "2026-12-09T20:08:56+09:00",
   "items": [
     {
       "name": "HD현대중공업",
-      "weight": 68.50155795902575,
-      "dailyChange": 3.3730158730158832,
-      "holdingReturn": -37.384323245919774
+      "weight": 68.96129583406335,
+      "dailyChange": 1.3435700575815668,
+      "holdingReturn": -36.54303776169988
     },
     {
       "name": "현금성",
-      "weight": 25.908779191077357,
+      "weight": 25.7368691869769,
       "dailyChange": null,
       "holdingReturn": null
     },
     {
       "name": "케이엠더블유",
-      "weight": 2.6632044176524707,
-      "dailyChange": 8.333333333333325,
-      "holdingReturn": 25.182177805538196
+      "weight": 2.420030659362038,
+      "dailyChange": -8.523908523908519,
+      "holdingReturn": 14.511763481157613
     },
     {
       "name": "삼성전자우",
-      "weight": 2.2570890818233056,
-      "dailyChange": 0.32467532467532756,
-      "holdingReturn": -34.52807241322321
+      "weight": 2.200027872147307,
+      "dailyChange": -1.8770226537216828,
+      "holdingReturn": -35.756995325855264
     },
     {
       "name": "하이브",
-      "weight": 0.6693693504211135,
-      "dailyChange": -2.359033371691599,
-      "holdingReturn": -7.165794123600233
+      "weight": 0.6817764474503991,
+      "dailyChange": 2.533883323512076,
+      "holdingReturn": -4.813483662383278
     }
   ],
   "holdingsSourceModifiedAt": "2026-12-08T14:05:58.469Z"
