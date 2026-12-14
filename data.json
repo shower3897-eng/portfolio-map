@@ -1,8 +1,8 @@
 {
   "asOfDate": "2026-12-14",
   "previousTradingDate": "2026-12-11",
-  "updatedAt": "2026-12-14T20:10:17+09:00",
-  "holdingsUpdatedAt": "2026-12-14T20:10:17+09:00",
+  "updatedAt": "2026-12-14T22:35:14+09:00",
+  "holdingsUpdatedAt": "2026-12-14T22:35:14+09:00",
   "items": [
     {
       "name": "HD현대중공업",
@@ -35,5 +35,5 @@
       "holdingReturn": 4.541053288037689
     }
   ],
-  "holdingsSourceModifiedAt": "2026-12-12T14:10:17.000Z"
+  "holdingsSourceModifiedAt": "2026-12-14T13:34:25.461Z"
 }
