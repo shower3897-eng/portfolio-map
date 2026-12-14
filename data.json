@@ -1,39 +1,81 @@
 {
   "asOfDate": "2026-12-14",
   "previousTradingDate": "2026-12-11",
-  "updatedAt": "2026-12-14T22:35:14+09:00",
-  "holdingsUpdatedAt": "2026-12-14T22:35:14+09:00",
+  "updatedAt": "2026-12-14T23:02:00+09:00",
+  "holdingsUpdatedAt": "2026-12-14T23:02:00+09:00",
   "items": [
     {
       "name": "HD현대중공업",
-      "weight": 69.05467444938137,
+      "weight": 68.98536739981975,
       "dailyChange": 3.0828516377649384,
-      "holdingReturn": -35.70175227747999
+      "holdingReturn": -35.70175227747999,
+      "quantity": 1800.0,
+      "purchasePrice": 416030.0
     },
     {
       "name": "현금성",
-      "weight": 25.434518722815397,
+      "weight": 19.40843839673456,
       "dailyChange": null,
-      "holdingReturn": null
+      "holdingReturn": null,
+      "quantity": null,
+      "purchasePrice": null
     },
     {
       "name": "케이엠더블유",
-      "weight": 2.625325345935702,
+      "weight": 4.100116298870595,
       "dailyChange": 5.921052631578938,
-      "holdingReturn": 25.70268582136166
+      "holdingReturn": 16.458504123065044,
+      "quantity": 1185.0,
+      "purchasePrice": 20737.0
     },
     {
       "name": "삼성전자우",
-      "weight": 2.1454993349174356,
+      "weight": 2.14334599439523,
       "dailyChange": 1.2178619756427533,
-      "holdingReturn": -36.604528369049795
+      "holdingReturn": -36.604528369049795,
+      "quantity": 100.0,
+      "purchasePrice": 235979.0
+    },
+    {
+      "name": "RFHIC",
+      "weight": 1.405324344239568,
+      "dailyChange": 3.536067892503536,
+      "holdingReturn": -1.504346188002903,
+      "quantity": 134.0,
+      "purchasePrice": 74318.0
+    },
+    {
+      "name": "와이지원",
+      "weight": 1.2730730193394109,
+      "dailyChange": -1.0318142734307867,
+      "holdingReturn": -1.4048312489292392,
+      "quantity": 772.0,
+      "purchasePrice": 11674.0
+    },
+    {
+      "name": "오이솔루션",
+      "weight": 1.1520341448083293,
+      "dailyChange": 5.394990366088637,
+      "holdingReturn": 0.3890764939069147,
+      "quantity": 294.0,
+      "purchasePrice": 27244.0
+    },
+    {
+      "name": "진에어",
+      "weight": 0.7930609414128064,
+      "dailyChange": 10.841983852364478,
+      "holdingReturn": 10.434382900482642,
+      "quantity": 576.0,
+      "purchasePrice": 8702.0
     },
     {
       "name": "하이브",
-      "weight": 0.7399821469500998,
+      "weight": 0.7392394603797506,
       "dailyChange": 8.579545454545446,
-      "holdingReturn": 4.541053288037689
+      "holdingReturn": 4.520469275576344,
+      "quantity": 27.0,
+      "purchasePrice": 182835.0
     }
   ],
-  "holdingsSourceModifiedAt": "2026-12-14T13:34:25.461Z"
+  "holdingsSourceModifiedAt": "2026-12-14T13:43:41.000Z"
 }

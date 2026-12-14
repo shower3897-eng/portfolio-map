@@ -1,6 +1,6 @@
-"""Read a private local workbook; publish only four portfolio display fields.
+"""Read a private workbook; publish the six user-approved portfolio fields.
 
-Keep the workbook outside this public repository. Never log its inputs.
+Keep the workbook outside this public repository. Never log private workbook inputs.
 Usage: python scripts/project_portfolio.py PRIVATE_XLSX OUTPUT_JSON
 """
 import argparse
@@ -27,9 +27,11 @@ SYMBOLS = {
     "에치에프알": "230240.KQ", "SK하이닉스": "000660.KS",
     "삼성SDI": "006400.KS", "삼성전자우": "005935.KS",
     "HD현대마린엔진": "071970.KS", "하이브": "352820.KS",
+    "RFHIC": "218410.KQ", "오이솔루션": "138080.KQ",
+    "진에어": "272450.KS", "와이지원": "019210.KQ", "와이지-원": "019210.KQ",
 }
 CASH = {"현금", "카뱅", "현금성", "예수금"}
-FIELDS = {"name", "weight", "dailyChange", "holdingReturn"}
+FIELDS = {"name", "weight", "dailyChange", "holdingReturn", "quantity", "purchasePrice"}
 
 
 def require(condition, code):
@@ -134,10 +136,12 @@ def project(positions, cash, quotes, modified_at=None):
         previous_dates.add(q["previous"]["date"])
         items.append({"name": p["name"], "weight": p["quantity"] * price,
                       "dailyChange": (price / previous - 1) * 100,
-                      "holdingReturn": (price / p["cost"] - 1) * 100})
+                      "holdingReturn": (price / p["cost"] - 1) * 100,
+                      "quantity": p["quantity"], "purchasePrice": p["cost"]})
     require(len(dates) == len(previous_dates) == 1 and next(iter(previous_dates)) < next(iter(dates)), "quote_unavailable")
     if cash > 0:
-        items.append({"name": "현금성", "weight": cash, "dailyChange": None, "holdingReturn": None})
+        items.append({"name": "현금성", "weight": cash, "dailyChange": None, "holdingReturn": None,
+                      "quantity": None, "purchasePrice": None})
     total = sum(x["weight"] for x in items)
     require(total > 0 and math.isfinite(total), "schema_changed")
     for item in items:
@@ -188,3 +192,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

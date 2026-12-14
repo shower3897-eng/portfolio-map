@@ -15,16 +15,21 @@ def validate(data):
     assert isinstance(data["items"], list) and data["items"]
     names = set()
     for item in data["items"]:
-        assert set(item) == {"name", "weight", "dailyChange", "holdingReturn"}
+        assert set(item) == {"name", "weight", "dailyChange", "holdingReturn", "quantity", "purchasePrice"}
         assert isinstance(item["name"], str) and 0 < len(item["name"]) <= 40 and item["name"] not in names
         names.add(item["name"])
-        for key in ("weight", "dailyChange", "holdingReturn"):
+        for key in ("weight", "dailyChange", "holdingReturn", "quantity", "purchasePrice"):
             value = item[key]
             if value is None:
                 assert key != "weight"
             else:
                 assert isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
         assert item["weight"] > 0
+        if item["name"] == "현금성":
+            assert all(item[k] is None for k in ("dailyChange", "holdingReturn", "quantity", "purchasePrice"))
+        else:
+            assert all(isinstance(item[k], (int, float)) and not isinstance(item[k], bool)
+                       and math.isfinite(item[k]) and item[k] > 0 for k in ("quantity", "purchasePrice"))
     assert abs(sum(x["weight"] for x in data["items"]) - 100) < .000001
 
 
@@ -36,3 +41,4 @@ if __name__ == "__main__":
     except Exception:
         print("public_schema_invalid")
         raise SystemExit(1)
+

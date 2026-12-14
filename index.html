@@ -34,6 +34,7 @@ table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}th,td{p
 .tile.compact .sector,.tile.compact .change,.tile.compact .holding{display:block}.tile.compact .name{font-size:20px!important}
 @media(max-width:850px){#map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile:nth-child(1),.tile:nth-child(2){grid-column:span 2;min-height:220px}.tile:last-child{grid-column:span 2}.tile .name,.tile.compact .name{font-size:18px!important}header>div:last-child{display:flex;gap:6px;flex-wrap:wrap}}
 @media(max-width:380px){#map{grid-template-columns:1fr}.tile,.tile:nth-child(1),.tile:nth-child(2),.tile:last-child{grid-column:span 1;min-height:190px}}
+.table-scroll{overflow-x:auto}table{min-width:650px}td,th{white-space:nowrap}.position{font-size:12px;line-height:1.5;margin-top:10px;color:#d8dee6;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -41,20 +42,20 @@ table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}th,td{p
 <header>
   <div>
     <h1>MY PORTFOLIO</h1>
-    <div class="sub">메인포트 기준 · 금액/수량/매수가격 비공개 · 엑셀 보유 구성·확정 종가 자동 반영</div>
+    <div class="sub">메인포트 기준 · 수량·매수가 포함 · 엑셀 보유 구성·확정 종가 자동 반영</div>
   </div>
   <div><button type="button" class="badge" id="refresh" style="cursor:pointer">새로고침</button> <span class="badge" id="badge">데이터 불러오는 중</span></div>
 </header>
 
 <div id="map"><div class="loading">포트폴리오 데이터를 불러오는 중입니다.</div></div>
 
-<table aria-label="종목별 포트폴리오"><thead><tr><th>종목</th><th>비중</th><th>당일</th><th>보유수익률</th></tr></thead><tbody id="holdings"></tbody></table>
+<div class="table-scroll"><table aria-label="종목별 포트폴리오"><thead><tr><th>종목</th><th>비중</th><th>수량</th><th>매수가</th><th>당일</th><th>보유수익률</th></tr></thead><tbody id="holdings"></tbody></table></div>
 <div class="legend">
   <span>비중 = 최신 종가 기준 · 카드 크기는 가독성을 위해 조정</span>
   <span>당일 등락률 = 전 거래일 종가 대비</span>
   <span>보유수익률 = 현재 종가 ÷ 매수가 - 1</span>
 </div>
-<footer id="footer">공개 페이지에는 종목명·비중·당일 등락률·보유 수익률만 표시합니다.</footer>
+<footer id="footer">공개 페이지에는 종목명·비중·수량·매수가·당일 등락률·보유 수익률을 표시합니다.</footer>
 </div>
 
 <script>
@@ -80,12 +81,15 @@ function pct(v,label){
  return {text:label+" "+sign+Number(v).toFixed(1)+"%",cls:v>0?"pos":v<0?"neg":"flat"};
 }
 
+function numberText(v,suffix=""){
+ return Number.isFinite(v)?Number(v).toLocaleString("ko-KR",{maximumFractionDigits:6})+suffix:"-";
+}
 function render(){
  const map=document.getElementById("map");
  if(!portfolioData.length){map.innerHTML='<div class="loading">표시할 데이터가 없습니다.</div>';return;}
  map.innerHTML="";
  const tbody=document.getElementById("holdings");tbody.replaceChildren();
- [...portfolioData].sort((a,b)=>b.weight-a.weight).forEach(d=>{const tr=document.createElement("tr");[d.name,Number(d.weight).toFixed(1)+"%",pct(d.dailyChange,"").text,pct(d.holdingReturn,"").text].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});tbody.appendChild(tr)});
+ [...portfolioData].sort((a,b)=>b.weight-a.weight).forEach(d=>{const tr=document.createElement("tr");[d.name,Number(d.weight).toFixed(1)+"%",numberText(d.quantity,"주"),numberText(d.purchasePrice,"원"),pct(d.dailyChange,"").text,pct(d.holdingReturn,"").text].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});tbody.appendChild(tr)});
  const rect=map.getBoundingClientRect();
  const boxes=splitTreemap([...portfolioData].sort((a,b)=>b.weight-a.weight),0,0,rect.width,rect.height);
  boxes.forEach(d=>{
@@ -97,7 +101,7 @@ function render(){
   const dc=pct(d.dailyChange,"당일");
   const hr=pct(d.holdingReturn,"보유수익률");
   const inner=document.createElement("div");inner.className="inner";
-  [["name",d.name],["weight",Number(d.weight).toFixed(1)+"%"],["change "+dc.cls,dc.text],["holding "+hr.cls,hr.text]].forEach(([cls,value])=>{const line=document.createElement("div");line.className=cls;line.textContent=value;if(cls==="name")line.style.fontSize=fs+"px";inner.appendChild(line)});
+  [["name",d.name],["weight",Number(d.weight).toFixed(1)+"%"],["change "+dc.cls,dc.text],["holding "+hr.cls,hr.text],["position",d.name==="현금성"?"":"수량 "+numberText(d.quantity,"주")+" · 매수가 "+numberText(d.purchasePrice,"원")]].forEach(([cls,value])=>{const line=document.createElement("div");line.className=cls;line.textContent=value;if(cls==="name")line.style.fontSize=fs+"px";inner.appendChild(line)});
   el.appendChild(inner);
   map.appendChild(el);
  });
@@ -108,7 +112,7 @@ async function loadData(){
   const res=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
   if(!res.ok) throw new Error('HTTP '+res.status);
   const payload=await res.json();
-  if(!Array.isArray(payload.items)||!payload.items.length||payload.items.some(d=>Object.keys(d).sort().join()!=="dailyChange,holdingReturn,name,weight"||typeof d.name!=="string"||!Number.isFinite(d.weight)||d.weight<=0||[d.dailyChange,d.holdingReturn].some(v=>v!==null&&!Number.isFinite(v)))||Math.abs(payload.items.reduce((s,d)=>s+d.weight,0)-100)>0.000001)throw new Error("schema");
+  if(!Array.isArray(payload.items)||!payload.items.length||payload.items.some(d=>Object.keys(d).sort().join()!=="dailyChange,holdingReturn,name,purchasePrice,quantity,weight"||typeof d.name!=="string"||!Number.isFinite(d.weight)||d.weight<=0||[d.dailyChange,d.holdingReturn].some(v=>v!==null&&!Number.isFinite(v))||(d.name==="현금성"?[d.dailyChange,d.holdingReturn,d.quantity,d.purchasePrice].some(v=>v!==null):[d.quantity,d.purchasePrice].some(v=>!Number.isFinite(v)||v<=0)))||Math.abs(payload.items.reduce((s,d)=>s+d.weight,0)-100)>0.000001)throw new Error("schema");
   portfolioData=payload.items;
   document.getElementById("badge").textContent=(payload.asOfDate||"-")+" 종가";
   const upd=payload.updatedAt?new Date(payload.updatedAt):null;
@@ -131,3 +135,4 @@ loadData();
 </script>
 </body>
 </html>
+
